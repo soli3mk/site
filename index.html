@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Art & Commissions</title>
+    <style>
+        /* --- Color Palette & Base Styles --- */
+        :root {
+            --bg-pink: #FFF0F5;      /* Very light pink background */
+            --bio-pink: #FFB6C1;     /* Soft pink for accents */
+            --text-main: #4A4A4A;    /* Dark grey for readable text */
+            --text-light: #7A7A7A;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-pink);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* --- Layout: Two Columns --- */
+        .wrapper {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            gap: 60px;
+        }
+
+        /* --- Left Column: Sticky Bio --- */
+        .bio-section {
+            flex: 1;
+            /* This makes the bio stay put while the right side scrolls */
+            position: sticky;
+            top: 50px; 
+            height: fit-content;
+            padding-right: 20px;
+        }
+
+        .bio-section h1 {
+            font-size: 3em;
+            color: #DB7093; /* Deeper pink for the name */
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .bio-section h2 {
+            font-size: 1.2em;
+            color: var(--text-light);
+            font-weight: normal;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        .bio-section p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background-color: #DB7093;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+
+        .contact-btn:hover {
+            background-color: #C75B7E;
+        }
+
+        /* --- Right Column: Scrolling Gallery --- */
+        .gallery-section {
+            flex: 1.5;
+            display: flex;
+            flex-direction: column;
+            gap: 60px; /* Space between images */
+        }
+
+        /* The starting state of the images (hidden and pushed down) */
+        .art-piece {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(219, 112, 147, 0.15);
+        }
+
+        /* The ending state when they scroll into view */
+        .art-piece.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Placeholder styles (Replace these with actual <img> tags later) */
+        .image-placeholder {
+            width: 100%;
+            height: 500px;
+            background-color: #fce4ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #DB7093;
+            font-size: 1.2em;
+            font-style: italic;
+            border: 2px dashed var(--bio-pink);
+            box-sizing: border-box;
+        }
+
+        .art-caption {
+            background-color: white;
+            padding: 15px 20px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 800px) {
+            .wrapper {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .bio-section {
+                position: static; /* Disables sticky on phones so it scrolls normally */
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        
+        <div class="bio-section">
+            <h1>Artist<br>Name</h1>
+            <h2>Canvas Drawings & Custom Commissions</h2>
+            <p>Welcome to my digital portfolio! I specialize in creating custom drawings and modifying canvas designs to bring your ideas to life.</p>
+            <p>Scroll down to see some of my recent commission work. If you like my style and want something made just for you, let's chat!</p>
+            <a href="#" class="contact-btn">Request a Commission</a>
+        </div>
+
+        <div class="gallery-section">
+            
+            <div class="art-piece">
+                <div class="image-placeholder">[Your Canvas Art Image Here]</div>
+                <div class="art-caption">Custom Portrait Commission</div>
+            </div>
+
+            <div class="art-piece">
+                <div class="image-placeholder">[Your Canvas Art Image Here]</div>
+                <div class="art-caption">Line Art Concept</div>
+            </div>
+
+            <div class="art-piece">
+                <div class="image-placeholder">[Your Canvas Art Image Here]</div>
+                <div class="art-caption">Modified Graphic Design</div>
+            </div>
+
+            <div class="art-piece">
+                <div class="image-placeholder">[Your Canvas Art Image Here]</div>
+                <div class="art-caption">Landscape Sketch</div>
+            </div>
+
+            <div class="art-piece">
+                <div class="image-placeholder">[Your Canvas Art Image Here]</div>
+                <div class="art-caption">Recent Client Project</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // This watches the screen and triggers the animation when the image enters the view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, {
+            threshold: 0.15 // Triggers when 15% of the image is visible
+        });
+
+        // Apply the observer to all art pieces
+        const artPieces = document.querySelectorAll('.art-piece');
+        artPieces.forEach((piece) => {
+            observer.observe(piece);
+        });
+    </script>
+
+</body>
+</html>
